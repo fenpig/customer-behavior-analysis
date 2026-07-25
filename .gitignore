@@ -1,0 +1,22 @@
+# Python notebooks and local environments
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Secrets and local configuration
+.env
+.env.*
+*.key
+*.pem
+credentials.*
+
+# System and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Logs and temporary exports
+*.log
+*.tmp

@@ -1,92 +1,100 @@
-# 👨🏻‍💻Customer Behavior Data Analyst Portfolio Project
-This project represents a complete, industry standard, end-to-end data analytics workflow, designed to mirror the real responsibilities of professional analysts in modern business environments. The project encompasses all critical stages of data analysis, from data preparation and modeling to insight generation, visualization, and reporting.
+# Customer Behavior Analysis
 
-This project is perfect for:
-- 📊 Data Analyst aspirants who want to build a strong **Portfolio Project** for interviews and LinkedIn
-- 📚 Anyone learning Python, SQL, and Power BI
-- 💼 Professionals preparing for interviews in Data Analytics, Data Science or Product Analytics roles
+An end-to-end retail customer analysis project built with Python, MySQL, SQL, and Power BI.
 
-# **🎥 Watch this [YouTube video](https://www.youtube.com/watch?v=5PrZvPeUw60&list=PLAx-M6Di0SisFJ1rv5M_FRHUlGA5rtUf_&index=3) to implement the full project from scratch:**  
-[![Advanced Data Analysis Portfolio Project using Retail Customer Data](https://github.com/user-attachments/assets/abbb6371-a0b2-4bec-a304-7c7da98658b6)](https://www.youtube.com/watch?v=x8dfQkKTyP0&list=PLAx-M6Di0SisFJ1rv5M_FRHUlGA5rtUf_&index=2)
-🔗 *Link to Video:* [Watch on Youtube](https://www.youtube.com/watch?v=5PrZvPeUw60&list=PLAx-M6Di0SisFJ1rv5M_FRHUlGA5rtUf_&index=3)
+> **Learning-project disclosure:** This project is based on the public repository [amlanmohanty1/customer-trends-data-analysis-SQL-Python-PowerBI](https://github.com/amlanmohanty1/customer-trends-data-analysis-SQL-Python-PowerBI). I independently configured the environment, cleaned and loaded the data into MySQL, rebuilt the Power BI dashboard, and added the extension analyses documented below.
 
+## Business Objective
 
-## 📌 Project Overview
-The goal of this project is to simulate a corporate-grade end-to-end data analytics workflow, demonstrating the ability to translate raw data into strategic business intelligence by:
+Analyze retail customer behavior to understand revenue contributors, customer segments, subscription adoption, discount usage, payment preferences, and shipping behavior.
 
-✅ Data Preparation,Modeling & Exploratory Data Analysis (Python): Clean and transform the raw dataset for analysis.
+## Dataset
 
-✅ Data Analysis (SQL): Simulate business transactions, and run queries to extract insights on customer segments, loyalty, and purchase drivers.
+- 3,900 customer-level records
+- 18 source fields, including demographics, category, purchase amount, subscription status, discounts, payment method, and shipping type
+- Each row represents one customer record in this sample, not a transactional order history
 
-✅ Visualization & Insights (Power BI): Build an interactive dashboard that highlights key patterns and trends, enabling stakeholders to make data-driven decisions.
+## Tools
 
-✅ Report and Presentation: Write a clear project report summarizing your key findings and business recommendations. Prepare a presentation that visually communicates insights and actionable recommendations to stakeholders.
+- **Python / Pandas:** data loading, cleaning, feature engineering, and exploratory analysis
+- **MySQL 8:** cleaned-data storage and SQL analysis
+- **SQL:** business questions, aggregation, segmentation, and window functions
+- **Power BI:** interactive dashboard with gender and category slicers
 
-![Project Workflow](https://github.com/user-attachments/assets/8bbd5dc9-eb6c-40c1-8f19-c08b4107f654)
+## Workflow
 
-## 🛠️ How to Use This Project
+```text
+CSV data
+  -> Python cleaning and feature engineering
+  -> MySQL data loading
+  -> SQL business analysis
+  -> Power BI dashboard
+```
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/amlanmohanty1/customer-trends-data-analysis-SQL-Python-PowerBI.git
-   cd customer-trends-data-analysis-SQL-Python-PowerBI
+## Data Preparation
+
+The Python workflow:
+
+1. Loads `customer_shopping_behavior.csv` with Pandas.
+2. Checks data types and missing values.
+3. Fills missing review ratings with the median rating within each category.
+4. Standardizes column names to snake_case.
+5. Creates `age_group` using age quartiles.
+6. Converts purchase frequency to a days-based feature.
+7. Removes the duplicated `promo_code_used` field after validation.
+
+## Key Findings
+
+- **Revenue by category:** Clothing is the largest revenue contributor, followed by Accessories, Footwear, and Outerwear.
+- **Age groups:** Young Adult customers contribute the highest total purchase amount in the sample.
+- **Subscription:** Subscription users represent about 27% of customers. Their average purchase amount ($59.49) is slightly below that of non-subscribers ($59.87).
+- **Shipping:** Express shipping has a slightly higher average purchase amount than Standard shipping, but the difference is small.
+- **Discounts:** Customers without discounts have a slightly higher average purchase amount ($60.13 vs. $59.28) and average review rating (3.76 vs. 3.74). This is an association, not causal evidence.
+- **Payment methods:** Credit Card produces the highest total revenue ($40,310), while Debit Card has the highest average purchase amount ($60.92).
+
+## Personal Extension Analyses
+
+In addition to the original learning workflow, I added and validated three analyses in both SQL and Pandas:
+
+1. **Gender x category spend** — average purchase amount and customer count by category and gender.
+2. **Payment-method performance** — customer count, average purchase amount, and total revenue by payment method.
+3. **Discount-effect analysis** — customer count, purchase amount, review rating, and revenue for discount users versus non-discount users.
+
+## Project Files
+
+| File | Description |
+| --- | --- |
+| `my_customer_behavior_analysis.ipynb` | Personal Python analysis notebook with extension analyses |
+| `my_customer_behavior_queries.sql` | Personal MySQL query script, including Q11-Q13 extensions |
+| `my_customer_behavior_dashboard.pbix` | Personal interactive Power BI dashboard |
+| `customer_shopping_behavior.csv` | Source dataset |
+
+## Reproduce Locally
+
+1. Install Python 3.13+ and required packages:
+
+   ```powershell
+   python -m pip install pandas numpy matplotlib seaborn sqlalchemy pymysql ipykernel
    ```
-2. **Open Customer_Shopping_Behavior_Analysis.ipynb notebook**
 
-    This file contains:
+2. Open `my_customer_behavior_analysis.ipynb` in VS Code and run the cleaning cells.
+3. Create a MySQL database named `customer_behavior`:
 
-      - Data Import
+   ```sql
+   CREATE DATABASE customer_behavior;
+   ```
 
-      - Data exploration
+4. In the notebook, enter your own local MySQL credentials and load the cleaned `customer` table.
+5. Run `my_customer_behavior_queries.sql` in MySQL Workbench.
+6. Open `my_customer_behavior_dashboard.pbix` in Power BI Desktop.
 
-      - Data cleaning
+## Notes and Limitations
 
-      - Connection to SQL Database
-  
-3. **Load the data from Python notebook into MySQL/PostgreSQL/MS SQL Server**
+- This is a public learning dataset and should not be treated as real production data.
+- The data is customer-level and does not contain detailed order timestamps; therefore, it is not suitable for true retention, cohort, or time-series analysis.
+- Do not commit database passwords, connection strings, or local credential files.
 
-      - Create a database in SQL
+## Reference
 
-      - Run Python code to load data into SQL database
-  
-      - Open **customer_behavior_sql_queries.sql**
-  
-      - Answer Business Questions using SQL Queries 
-      
-4. **Connect the SQL Database to Power BI**
-
-      - Open **customer_behavior_dashboard.pbix**
-   
-      - Create interactive dashboard in Power BI
-  
-6. **Create Project Report and Presentation**
-
-      - Create project report
-   
-      - Build presentation deck using Gamma AI
-  
-7. **Follow along with the YouTube video for full walkthrough. 👨‍💼**
-
-
-## 📜 License
-
-MIT — feel free to fork, star, and use in your portfolio.
-
-## 👨‍💻 About the Author
-Hey, I’m Amlan Mohanty, a Data Analyst & Content Creator.
-I break down complex data topics into simple, practical content that actually helps you land a job.
-
- ### 🚀 Stay Connected & Join my Data Community
-If you enjoyed this project and want to keep learning and growing as a data analyst, let’s stay in touch! I regularly share content around SQL, data analytics, portfolio projects, job tips, and more.
-
-🎥 YouTube: [Amlan Mohanty](https://www.youtube.com/@amlanmohanty1)
-- Beginner-friendly tutorials, real-world projects, job and career advice
-
-📺 Instagram: [datacareerschool](https://www.instagram.com/datacareerschool/)
-- Quick SQL tips, data memes, and behind-the-scenes content
-
-💼 LinkedIn: [Amlan Mohanty](https://www.linkedin.com/in/amlanmohanty1/)
-- Let’s connect professionally and grow your data career
-
-
-## 💡 Thanks for checking out the project! Your support means a lot! Feel free to star ⭐ this repo or share it with someone learning Data Analytics.🚀
+- Original public learning repository: [amlanmohanty1/customer-trends-data-analysis-SQL-Python-PowerBI](https://github.com/amlanmohanty1/customer-trends-data-analysis-SQL-Python-PowerBI)
+- Original repository license: MIT
